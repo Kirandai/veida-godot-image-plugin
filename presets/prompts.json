@@ -1,0 +1,26 @@
+[
+  {
+    "id": "isometric-prop",
+    "aspect": "1:1",
+    "subject": "Isometric medieval lantern post with iron bracket, orthographic 3/4 view",
+    "scene": "Neutral light gray backdrop, subtle worn metal texture",
+    "lighting": "Even studio daylight from top-left, soft contact shadow only",
+    "constraints": "Centered object with generous margin, no text or HUD overlays"
+  },
+  {
+    "id": "pixel-icon-pack",
+    "aspect": "1:1",
+    "subject": "Single RPG healing potion bottle in crisp pixel art style",
+    "scene": "Clean transparent-ready dark slate studio background",
+    "lighting": "Clear glass highlight on upper left, warm ruby core",
+    "constraints": "Readable at 64x64 scale, zero text or borders"
+  },
+  {
+    "id": "key-art-banner",
+    "aspect": "16:9",
+    "subject": "Sci-fi orbital greenhouse overlook, wide cinematic establishing shot",
+    "scene": "Glass dome ribs, lush botanical beds, distant blue horizon",
+    "lighting": "Golden hour volumetric sunbeams through upper panels",
+    "constraints": "Leave upper-left third calm for game title typography, zero text"
+  }
+]

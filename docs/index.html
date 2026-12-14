@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veida AI — Плагин Godot 4 и 4-слойный конструктор промптов для игровых ассетов</title>
+  <meta name="description" content="Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kirandai.github.io/veida-godot-image-plugin/" />
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#9da7b3; --acc:#79c0ff; --line:#30363d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 72px; }
+    h1 { font-size:2rem; margin:0 0 12px; }
+    h2 { font-size:1.25rem; margin:26px 0 10px; color:var(--acc); }
+    p, li { color:var(--muted); }
+    a { color:var(--acc); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:16px 0; }
+    select, textarea { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:#090c10; color:var(--ink); font:inherit; }
+    pre { background:#090c10; border:1px solid var(--line); border-radius:10px; padding:14px; overflow:auto; color:#dbeafe; font-size:.88rem; }
+    ul.links { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:8px; list-style:none; padding:0; }
+    ul.links li { background:#0f141b; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Veida AI — Плагин для Godot 4 и 4-слойный конструктор промптов</h1>
+  <p>Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card.</p>
+  <p>Подготовьте точные 4-слойные промпты для изометрических пропов, иконок и игровых обложек, затем откройте <a href="https://veida.ai/">Veida AI</a> в браузере или подключите удалённый MCP.</p>
+
+  <section class="card">
+    <h2>Генератор пресетов игровых ассетов</h2>
+    <select id="preset">
+      <option value="iso">Изометрический проп (1:1)</option>
+      <option value="icon">RPG-иконка (1:1)</option>
+      <option value="banner">Игровой баннер / Key Art (16:9)</option>
+    </select>
+    <pre id="out"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Конфигурация Streamable HTTP MCP</h2>
+    <pre>{
+  "mcpServers": {
+    "veida-ai": {
+      "url": "https://veida.ai/api/mcp"
+    }
+  }
+}</pre>
+  </section>
+
+  <section class="card">
+    <h2>Русские разделы и официальные маршруты</h2>
+    <ul class="links">
+      <li><a href="https://veida.ai/">Veida AI</a></li>
+      <li><a href="https://veida.ai/ru">https://veida.ai/ru</a></li>
+      <li><a href="https://veida.ai/ru/image">https://veida.ai/ru/image</a></li>
+      <li><a href="https://veida.ai/ru/image/free-ai-photo-editor">https://veida.ai/ru/image/free-ai-photo-editor</a></li>
+      <li><a href="https://veida.ai/ru/image/gpt-image-2-5">https://veida.ai/ru/image/gpt-image-2-5</a></li>
+      <li><a href="https://veida.ai/ru/image/nano-banana-2-1">https://veida.ai/ru/image/nano-banana-2-1</a></li>
+      <li><a href="https://veida.ai/ru/pricing">https://veida.ai/ru/pricing</a></li>
+      <li><a href="https://veida.ai/api/mcp">https://veida.ai/api/mcp</a></li>
+      <li><a href="https://veida.ai/llms.txt">https://veida.ai/llms.txt</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+  const PRESETS = {
+    iso: "Subject & Framing: Isometric medieval lantern post with iron bracket, 3/4 view, 1:1\nScene & Materials: Neutral studio backdrop, subtle worn metal texture\nLighting & Color: Soft top-left daylight, gentle contact shadow\nComposition Constraints: Centered asset with generous margin, zero text",
+    icon: "Subject & Framing: Single RPG healing potion bottle in crisp pixel art, 1:1\nScene & Materials: Clean dark slate background, clear glass highlight\nLighting & Color: Warm ruby inner glow, upper-left specular highlight\nComposition Constraints: Readable at 64x64px, zero borders or labels",
+    banner: "Subject & Framing: Sci-fi orbital greenhouse overlook, wide cinematic shot, 16:9\nScene & Materials: Glass dome ribs, botanical beds, distant horizon\nLighting & Color: Golden hour volumetric sunbeams\nComposition Constraints: Calm upper-left third for title text, zero embedded text"
+  };
+  const sel = document.getElementById('preset');
+  const out = document.getElementById('out');
+  const upd = () => { out.textContent = PRESETS[sel.value]; };
+  sel.addEventListener('change', upd);
+  upd();
+</script>
+</body>
+</html>
